@@ -8,18 +8,77 @@
   "start_url": "/track.html?source=pwa",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#1B2430",
   "theme_color": "#1B2430",
-  "categories": ["productivity", "lifestyle"],
+  "categories": [
+    "productivity",
+    "lifestyle"
+  ],
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "기록하기", "short_name": "기록", "url": "/track.html?source=shortcut", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
-    { "name": "달력", "short_name": "달력", "url": "/calendar.html?source=shortcut", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
-    { "name": "비교 그래프", "short_name": "비교", "url": "/compare.html?source=shortcut", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+    {
+      "name": "기록하기",
+      "short_name": "기록",
+      "url": "/track.html?source=shortcut",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "달력",
+      "short_name": "달력",
+      "url": "/calendar.html?source=shortcut",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "비교 그래프",
+      "short_name": "비교",
+      "url": "/compare.html?source=shortcut",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "리포트",
+      "short_name": "리포트",
+      "url": "/report.html?source=shortcut",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

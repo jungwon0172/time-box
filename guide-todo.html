@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>할 일 목록과 타임박싱 차이 · 목록을 시간표로 바꾸는 법</title>
+<meta name="description" content="할 일 목록이 줄지 않는 이유와, 목록을 오늘의 시간 상자로 옮기는 순서를 정리했습니다. 열 가지 일을 실제로 옮겨 보는 예시를 담았습니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="naver-site-verification" content="4dea76428b5c58f89f5394f8be64030c0095a797">
+<link rel="canonical" href="https://time-box-beige.vercel.app/guide-todo.html">
+<meta name="theme-color" content="#1B2430">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="타임박스"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="article"><meta property="og:site_name" content="타임박스"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="할 일 목록과 타임박싱 차이 · 목록을 시간표로 바꾸는 법"><meta property="og:description" content="할 일 목록이 줄지 않는 이유와, 목록을 오늘의 시간 상자로 옮기는 순서를 정리했습니다. 열 가지 일을 실제로 옮겨 보는 예시를 담았습니다."><meta property="og:url" content="https://time-box-beige.vercel.app/guide-todo.html">
+<meta property="og:image" content="https://time-box-beige.vercel.app/og/guide-todo.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://time-box-beige.vercel.app/#website", "url": "https://time-box-beige.vercel.app/", "name": "타임박스", "inLanguage": "ko"}, {"@type": "Organization", "@id": "https://time-box-beige.vercel.app/#org", "name": "타임박스", "url": "https://time-box-beige.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://time-box-beige.vercel.app/icon-512.png"}, "email": "yjw2172@naver.com"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://time-box-beige.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://time-box-beige.vercel.app/guide.html"}, {"@type": "ListItem", "position": 3, "name": "할 일 목록을 시간표로", "item": "https://time-box-beige.vercel.app/guide-todo.html"}]}, {"@type": "Article", "@id": "https://time-box-beige.vercel.app/guide-todo.html#article", "headline": "할 일 목록과 타임박싱의 차이, 목록을 시간표로 바꾸는 법", "description": "할 일 목록이 줄지 않는 이유와, 목록을 오늘의 시간 상자로 옮기는 순서를 정리했습니다. 열 가지 일을 실제로 옮겨 보는 예시를 담았습니다.", "inLanguage": "ko", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "mainEntityOfPage": "https://time-box-beige.vercel.app/guide-todo.html", "image": "https://time-box-beige.vercel.app/og/guide-todo.jpg", "author": {"@id": "https://time-box-beige.vercel.app/#org"}, "publisher": {"@id": "https://time-box-beige.vercel.app/#org"}}]}</script>
+<script>try{if(localStorage.getItem('timebox_theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=db73d321">
+<script>(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=(function(){try{return localStorage.getItem('timebox_ads_choice')==='no'?1:0}catch(e){return 0}})()</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2557338953436433" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 가기</a>
+<div class="wrap narrow">
+<header class="top"><div class="bar"><a class="brand" href="/">TIME · BOX</a><div class="utils"><button type="button" id="theme">밝게</button><a href="about.html">소개</a><a href="contact.html">문의</a></div></div>
+<h1>할 일 목록과 타임박싱의 차이, 목록을 시간표로 바꾸는 법</h1></header>
+<nav class="nav" aria-label="주 메뉴"><a href="/" class=only-pc><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg><span>홈</span></a><a href="track.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>기록하기</span></a><a href="calendar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>달력</span></a><a href="compare.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>비교<span class="only-pc"> 그래프</span></span></a><a href="report.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span>리포트</span></a><a href="guide.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/></svg><span>가이드</span></a></nav>
+<div class="crumbs"><a href="/">홈</a> › <a href="guide.html">가이드</a> › 할 일 목록을 시간표로</div>
+<main id="main">
+<article class="panel article"><p class="byline"><a href="about.html">타임박스 운영자</a> · 작성 <time datetime="2026-12-24">2026-12-24</time> · 읽는 데 약 3분</p>
+<div class="short"><p>세 줄 요약</p><ul><li>목록은 기억을 위한 것이고, 상자는 실행을 위한 것입니다.</li><li>목록 전체를 옮기지 말고 오늘 할 만큼만 옮깁니다.</li><li>2분이면 끝나는 일은 모아서 한 상자에 담습니다.</li></ul></div>
+<p>할 일 목록을 쓰는 사람은 많지만 목록이 비는 날은 드뭅니다. 지운 것보다 새로 적는 것이 많기 때문입니다. 목록이 나쁜 도구라서가 아닙니다. 목록은 잊지 않게 해 주는 도구이지, 하게 해 주는 도구가 아니기 때문입니다.</p>
+<h2>목록에 없는 것은 시간입니다</h2>
+<p>목록에서는 "치약 사기"와 "사업 계획서 쓰기"가 똑같이 한 줄입니다. 그래서 열 줄을 보면 다 할 수 있을 것 같고, 저녁이 되면 쉬운 것 여덟 개만 지워져 있습니다. 어려운 두 줄은 내일로 넘어갑니다.</p>
+<div class="scroll"><table><thead><tr><th>비교</th><th>할 일 목록</th><th>타임박싱</th></tr></thead><tbody><tr><td>답하는 질문</td><td>무엇을 해야 하지?</td><td>지금 무엇을 하지?</td></tr><tr><td>크기</td><td>모두 한 줄</td><td>시간만큼 다름</td></tr><tr><td>한계</td><td>끝없이 늘어남</td><td>하루가 차면 끝</td></tr><tr><td>잘하는 것</td><td>잊지 않게 하기</td><td>시작하고 끝내게 하기</td></tr></tbody></table></div>
+<p>기업인 마크 자오샌더스는 하버드 비즈니스 리뷰에 쓴 글에서 할 일 목록을 달력으로 옮기고 생산성이 두 배가 됐다고 말했습니다. 한 사람의 경험이니 누구나 두 배가 된다는 뜻은 아닙니다. 다만 일이 달력 위에 자리를 얻으면 무엇을 포기해야 하는지 눈에 보인다는 점은 분명한 장점입니다.</p>
+<h2>열 줄을 오늘의 상자로 옮겨 보기</h2>
+<p>이런 목록이 있다고 해 보겠습니다. 치약 사기, 사업 계획서, 엄마에게 전화, 메일 5통 답장, 운동, 카드값 확인, 발표 자료, 책 반납, 이불 빨래, 여행 숙소 찾기.</p>
+<h3>1. 오늘이 아니어도 되는 것을 뺍니다</h3>
+<p>여행 숙소와 이불 빨래는 주말로 보냅니다. 책 반납은 반납일이 금요일이라 목요일로 보냅니다. 일곱 개가 남습니다.</p>
+<h3>2. 짧은 일은 한 상자에 모읍니다</h3>
+<p>치약, 전화, 카드값은 하나하나가 5분입니다. "자잘한 일 25분" 상자 하나로 묶습니다. 메일 5통도 25분 상자 하나입니다.</p>
+<h3>3. 큰 일은 오늘 몫만 잘라 냅니다</h3>
+<p>사업 계획서는 하루에 못 끝냅니다. 오늘은 "시장 조사 표 만들기 50분"만 합니다. 발표 자료는 "앞의 다섯 장 50분"입니다.</p>
+<h3>4. 순서대로 놓습니다</h3>
+<figure><div class="fd"><div style="min-height:52px;--c:#4F7573"><span>사업 계획서: 시장 조사 표</span><b>50분</b></div><div class=r style="min-height:32px;--c:#777"><span>휴식</span><b>10분</b></div><div style="min-height:52px;--c:#4F7573"><span>발표 자료: 앞의 다섯 장</span><b>50분</b></div><div style="min-height:32px;--c:#5B6472"><span>메일 5통 답장</span><b>25분</b></div><div style="min-height:32px;--c:#5B6472"><span>자잘한 일: 치약, 전화, 카드값</span><b>25분</b></div><div style="min-height:52px;--c:#5E7032"><span>운동</span><b>50분</b></div></div><figcaption>열 줄이 상자 다섯 개가 됐습니다.</figcaption></figure>
+<p>휴식을 더해 3시간 30분입니다. 목록으로 볼 때는 "할 게 열 개나 된다"였는데, 이제는 "오늘 이만큼 하면 된다"가 됩니다.</p>
+<h2>목록은 버리지 마세요</h2>
+<p>타임박싱을 한다고 목록을 없앨 필요는 없습니다. 역할을 나누면 됩니다.</p>
+<ul><li><strong>목록</strong>은 떠오르는 모든 것을 적는 창고입니다. 메모 앱이든 종이든 상관없습니다.</li><li><strong>상자</strong>는 오늘 창고에서 꺼낸 것입니다. 하루에 3~6개를 넘기지 않습니다.</li></ul>
+<p>아침에 창고를 한 번 열어 오늘 몫을 꺼내고 문을 닫습니다. 일하는 동안 새로운 것이 떠오르면 창고에 적기만 합니다.</p>
+<h2>목록이 너무 길어졌다면</h2>
+<p>백 줄이 넘는 목록은 보기만 해도 피곤해서 아예 안 열게 됩니다. 25분 상자 하나를 써서 정리하세요.</p>
+<ol><li>석 달 넘게 있던 줄을 찾습니다. 그동안 아무 일도 없었다면 <strong>지웁니다.</strong></li><li>남이 해야 하는 일은 그 사람에게 <strong>보내고</strong> 목록에서 뺍니다.</li><li>"언젠가 하고 싶은 것"은 <strong>다른 종이</strong>로 옮깁니다. 여행, 악기, 읽고 싶은 책 같은 것입니다.</li><li>남은 것 옆에 걸릴 시간을 적습니다. 15, 25, 50 중에 고릅니다.</li></ol>
+<p>네 번째가 끝나면 목록이 재료가 됩니다. 빈 시간이 25분 생겼을 때 "25"라고 적힌 줄에서 하나를 꺼내면 됩니다.</p>
+<h2>갑자기 생긴 일은 어떻게 하나요</h2>
+<p>일을 하다 보면 계획에 없던 부탁이 들어옵니다. 바로 끼워 넣지 말고 무엇과 바꿀지 정하세요. 오늘 상자가 다섯 개인데 새 일이 들어왔다면 다섯 개 중 하나를 내일로 보냅니다. 상자가 여섯 개가 되는 것이 아니라 하나가 바뀌는 것입니다.</p>
+<p>이렇게 하면 거절하기도 쉬워집니다. "못 해요"가 아니라 "오늘 하면 이 일이 내일로 밀리는데 괜찮을까요?"라고 물을 수 있습니다. 상사나 동료와 함께 정할 수 있는 질문이 됩니다.</p>
+<h2>상자가 남았을 때</h2>
+<p>저녁에 상자 하나가 남았다면 이유를 봅니다. 시간이 모자랐다면 내일로 옮기면 됩니다. 타임박스에서는 "내일로" 버튼을 누르거나, 다음 날 화면 위에 나오는 "오늘로 가져오기"를 누르면 됩니다.</p>
+<p>같은 상자가 세 번 넘게 옮겨졌다면 시간 문제가 아닙니다. 너무 크거나, 하기 싫거나, 사실은 안 해도 되는 일입니다. 셋 중 무엇인지에 따라 자르거나, <a href="guide-procrastination.html">작게 시작하거나</a>, 지우세요.</p>
+<h2>참고한 자료</h2><ul class="src"><li><a href="https://www.cnbc.com/2018/12/18/this-simple-calendar-hack-will-boost-your-productivity.html" rel="noopener" target="_blank">Marc Zao-Sanders의 타임박싱 소개 (CNBC, 하버드 비즈니스 리뷰 글 요약)</a></li></ul><p class="muted">연구 결과는 평균적인 경향이라 사람마다 다를 수 있습니다. 시간표는 이해를 돕기 위해 만든 예시입니다.</p>
+<p class="cta-end" style="margin-top:26px"><a class="btn red big" href="track.html">타임박스 시작하기</a></p></article>
+<section class="panel"><h2>함께 읽으면 좋은 글</h2><div class="cards"><a href="guide-timeboxing.html"><b>타임박싱 하는 법 5단계</b><span>타임박싱이 무엇인지, 오늘 할 일을 시간 상자에 담아 실행하는 5단계 방법과 처음 시작할 때 자주 하는 실수를 정리했습니다.</span></a><a href="guide-weekly.html"><b>주간 계획과 돌아보기</b><span>월요일에 20분, 금요일에 15분으로 한 주를 계획하고 돌아보는 방법입니다.</span></a><a href="guide-estimate.html"><b>예상 시간이 틀리는 이유</b><span>사람들이 걸릴 시간을 짧게 예상하는 계획 오류를 설명하고, 내 기록으로 배수를 구해 예상을 맞히는 방법을 정리했습니다.</span></a></div></section>
+</main>
+<footer class="foot"><a href="guide.html">가이드</a><a href="about.html">소개</a><a href="contact.html">문의</a><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><br>기록은 이 브라우저에만 저장됩니다</footer>
+</div>
+<div class="cookie" id="cookie" role="region" aria-label="광고 쿠키 안내" hidden><p>글과 홈 화면에는 Google 광고가 나올 수 있고, 이때 쿠키가 쓰입니다. <a href="privacy.html">자세히</a></p><span class="row"><button class="btn sm" data-ads="no">맞춤 광고 끄기</button><button class="btn sm" data-ads="yes">확인</button></span></div>
+<script src="/assets/core.js?v=5e83983b"></script>
+</body>
+</html>

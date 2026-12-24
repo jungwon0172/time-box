@@ -1,50 +1,12 @@
-// 타임박스 서비스워커 — 오프라인에서도 열리도록 같은 도메인의 페이지/아이콘만 캐시합니다.
-// 광고·폰트 등 외부 도메인 요청은 건드리지 않습니다. 기록 데이터는 localStorage에 있어 캐시와 무관합니다.
-const VERSION = 'timebox-v2';
-const PRECACHE = [
-  '/', '/index.html', '/track.html', '/calendar.html', '/compare.html',
-  '/about.html', '/privacy.html',
-  '/guide.html', '/guide-timeboxing.html', '/guide-duration.html', '/guide-pomodoro.html', '/guide-study.html',
-  '/manifest.webmanifest', '/favicon.svg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'
-];
-
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+// 타임박스 서비스워커. 오프라인에서도 열리도록 같은 도메인의 페이지와 파일만 저장합니다.
+// 광고·글꼴 등 외부 요청은 건드리지 않습니다. 기록은 localStorage에 있어 이 저장소와 무관합니다.
+const VERSION='timebox-13823538',PRE=["/", "/track.html", "/calendar.html", "/compare.html", "/report.html", "/guide.html", "/assets/site.css?v=db73d321", "/assets/core.js?v=5e83983b", "/assets/track.js?v=1570bae0", "/assets/view.js?v=3ade34a9", "/manifest.webmanifest", "/favicon.svg", "/icon-192.png"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('timebox-')&&x!==VERSION).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+const keep=(req,res)=>{if(res&&res.ok){const c=res.clone();caches.open(VERSION).then(x=>x.put(req,c))}return res};
+self.addEventListener('fetch',e=>{
+  const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+  if(r.mode==='navigate'){e.respondWith(fetch(r).then(x=>keep(r,x)).catch(async()=>await caches.match(r,{ignoreSearch:true})||caches.match('/track.html')));return}
+  e.respondWith(caches.match(r).then(c=>{const n=fetch(r).then(x=>keep(r,x));if(c){n.catch(()=>{});return c}return n}));
 });
-
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return; // 외부(광고/폰트)는 통과
-
-  // 페이지 이동: 네트워크 우선(항상 최신), 실패하면 캐시
-  if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(VERSION).then(c => c.put(req, copy));
-        return res;
-      }).catch(() => caches.match(req).then(r => r || caches.match('/track.html') || caches.match('/index.html')))
-    );
-    return;
-  }
-
-  // 정적 파일: 캐시 우선 + 백그라운드 갱신
-  e.respondWith(
-    caches.match(req).then(cached => {
-      const net = fetch(req).then(res => {
-        if (res && res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
-        return res;
-      }).catch(() => cached);
-      return cached || net;
-    })
-  );
-});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window'}).then(l=>{const c=l.find(x=>x.url.includes('/track.html'))||l[0];return c?c.focus():clients.openWindow('/track.html')}))});
